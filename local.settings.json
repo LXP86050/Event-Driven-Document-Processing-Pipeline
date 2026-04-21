@@ -1,0 +1,12 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "FUNCTIONS_WORKER_RUNTIME": "dotnet-isolated",
+    "ServiceBusConnection": "Endpoint=sb://localhost;SharedAccessKeyName=RootManageSharedAccessKey;SharedAccessKey=mock",
+    "PostgresConnection": "Host=localhost;Database=documentdb;Username=postgres;Password=postgres",
+    "OpenAIEndpoint": "https://api.openai.com/v1",
+    "OpenAIApiKey": "YOUR_OPENAI_API_KEY",
+    "OpenAIModelName": "gpt-4o-mini"
+  }
+}

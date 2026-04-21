@@ -1,0 +1,63 @@
+[
+  {
+    "name": "BlobIngestionFunction",
+    "scriptFile": "DocumentProcessor.dll",
+    "entryPoint": "DocumentProcessor.Functions.BlobIngestionFunction.Run",
+    "language": "dotnet-isolated",
+    "properties": {
+      "IsCodeless": false
+    },
+    "bindings": [
+      {
+        "name": "stream",
+        "direction": "In",
+        "type": "blobTrigger",
+        "path": "documents/{name}",
+        "connection": "AzureWebJobsStorage",
+        "properties": {
+          "supportsDeferredBinding": "True"
+        }
+      },
+      {
+        "name": "$return",
+        "direction": "Out",
+        "type": "serviceBus",
+        "queueOrTopicName": "document-jobs",
+        "entityType": "Queue",
+        "connection": "ServiceBusConnection",
+        "properties": {}
+      }
+    ]
+  },
+  {
+    "name": "DocumentProcessingFunction",
+    "scriptFile": "DocumentProcessor.dll",
+    "entryPoint": "DocumentProcessor.Functions.DocumentProcessingFunction.Run",
+    "language": "dotnet-isolated",
+    "properties": {
+      "IsCodeless": false
+    },
+    "bindings": [
+      {
+        "name": "message",
+        "direction": "In",
+        "type": "serviceBusTrigger",
+        "dataType": "String",
+        "queueName": "document-jobs",
+        "connection": "ServiceBusConnection",
+        "cardinality": "One",
+        "properties": {}
+      },
+      {
+        "name": "blobStream",
+        "direction": "In",
+        "type": "blob",
+        "blobPath": "documents/{message}",
+        "connection": "AzureWebJobsStorage",
+        "properties": {
+          "supportsDeferredBinding": "True"
+        }
+      }
+    ]
+  }
+]
